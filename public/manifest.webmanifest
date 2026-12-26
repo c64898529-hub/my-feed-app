@@ -1,0 +1,17 @@
+{
+  "name": "My Feed",
+  "short_name": "My Feed",
+  "description": "Share photos and connect with your community.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

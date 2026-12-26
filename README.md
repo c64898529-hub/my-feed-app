@@ -1,16 +1,35 @@
-# React + Vite
+# My Feed
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My Feed is a mobile-friendly photo-sharing progressive web app. It uses Supabase
+Auth, Postgres, Row Level Security, and Storage for real accounts and shared data.
 
-Currently, two official plugins are available:
+## Connect a Supabase project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql).
+3. Open Project Settings → API and copy the Project URL and publishable (or legacy
+   anon) key.
+4. Open My Feed, enter those two values, and create an account.
 
-## React Compiler
+Only the public publishable/anon key belongs in the browser. Never enter a
+service-role or secret key. The schema enables RLS and limits writes to the
+authenticated account. Uploaded photos are public URLs so they can be rendered
+inside posts; the bucket limits uploads to supported image types and 8 MB.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The project URL and public key are stored in that browser's local storage. Account
+data, posts, likes, comments, follows, and photos are stored in the connected
+Supabase project.
 
-## Expanding the Oxlint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Or set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` before starting Vite.
+
+## Install on mobile
+
+Open the deployed site in Chrome and use the browser menu → **Install app** or
+**Add to Home screen**.
